@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AbiaFix Bully (BOA Fix) - Hardware Lifecycle & Spare Parts Network</title>
+    <!-- Tailwind CSS Engine for Clean Modern Layout -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen font-sans">
+
+    <!-- Top Navigation Header -->
+    <header class="border-b border-slate-800 bg-slate-900/90 backdrop-blur sticky top-0 z-50 px-6 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+        <div class="flex items-center gap-3">
+            <div class="bg-amber-500 text-slate-950 p-2 rounded-lg font-black text-xl tracking-wider">BOA</div>
+            <div>
+                <h1 class="text-xl font-bold tracking-tight">AbiaFix Bully (BOA Fix)</h1>
+                <p class="text-xs text-slate-400">Local Hardware Lifecycle Management & Spare Parts Network [Abia State]</p>
+            </div>
+        </div>
+        <div class="flex gap-2">
+            <button onclick="switchView('pipeline')" id="navPipeline" class="bg-amber-500 text-slate-950 font-bold px-4 py-2 rounded-lg text-xs transition-all shadow">
+                Smart Repair Pipeline
+            </button>
+            <button onclick="switchView('marketplace')" id="navMarketplace" class="bg-slate-800 text-slate-300 font-bold px-4 py-2 rounded-lg text-xs transition-all hover:bg-slate-700">
+                Local Parts Exchange
+            </button>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-8">
+        
+        <!-- SECTION 1: SMART REPAIR PIPELINE TRACKER -->
+        <div id="pipelineView" class="space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                
+                <!-- Left Column: Intake Logger Form -->
+                <div class="lg:col-span-4 bg-slate-800 border border-slate-700 rounded-xl p-6 shadow-xl h-fit">
+                    <h2 class="text-lg font-bold text-white mb-1">Log Client Device Intake</h2>
+                    <p class="text-xs text-slate-400 mb-4">Digitally log incoming customer devices to replace manual paper ledgers.</p>
+                    
+                    <form onsubmit="handleIntakeSubmit(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Customer Name</label>
+                            <input type="text" id="custName" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-500" required placeholder="e.g. Chinedu Okafor">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Device Model</label>
+                            <input type="text" id="devModel" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-500" required placeholder="e.g. iPhone 12 Pro / HP EliteBook">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Recorded Symptoms</label>
+                            <textarea id="devSymptoms" rows="2" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-500" required placeholder="e.g. Broken screen, won't boot past logo"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Initial Job Status</label>
+                            <select id="devStatus" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-500">
+                                <option value="Diagnosed">Diagnosed</option>
+                                <option value="Awaiting Parts">Awaiting Parts</option>
+                                <option value="Testing">Testing</option>
+                                <option value="Completed">Completed</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold py-2.5 px-4 rounded-lg transition-colors text-sm shadow-md">
+                            Register Device Ticket
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Right Column: Dynamic Status Dashboard -->
+                <div class="lg:col-span-8 space-y-4">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-slate-800/40 p-4 rounded-xl border border-slate-700/50">
+                        <div>
+                            <h3 class="font-bold text-white text-md">Dynamic Status Dashboard</h3>
+                            <p class="text-xs text-slate-400">Real-time lifecycle filtering of open client repair tickets.</p>
+                        </div>
+                        <!-- Real-time Filter Buttons -->
+                        <div class="flex flex-wrap gap-1.5">
+                            <button onclick="filterTickets('All')" class="px-3 py-1 rounded-md text-xs font-bold transition-all bg-amber-500/10 text-amber-400 border border-amber-500/20" id="filter-All">All</button>
+                            <button onclick="filterTickets('Diagnosed')" class="px-3 py-1 rounded-md text-xs font-bold transition-all bg-slate-800 text-slate-400" id="filter-Diagnosed">Diagnosed</button>
+                            <button onclick="filterTickets('Awaiting Parts')" class="px-3 py-1 rounded-md text-xs font-bold transition-all bg-slate-800 text-slate-400" id="filter-Awaiting">Awaiting Parts</button>
+                            <button onclick="filterTickets('Testing')" class="px-3 py-1 rounded-md text-xs font-bold transition-all bg-slate-800 text-slate-400" id="filter-Testing">Testing</button>
+                            <button onclick="filterTickets('Completed')" class="px-3 py-1 rounded-md text-xs font-bold transition-all bg-slate-800 text-slate-400" id="filter-Completed">Completed</button>
+                        </div>
+                    </div>
+
+                    <!-- Client Ticket List Layout -->
+                    <div id="ticketContainer" class="space-y-3">
+                        <!-- Tickets inject here dynamically via JS -->
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- SECTION 2: LOCAL PARTS EXCHANGE MARKETPLACE -->
+        <div id="marketplaceView" class="space-y-6 hidden">
+            <div class="bg-slate-800 border border-slate-700 rounded-xl p-6 shadow-xl">
+                <div class="max-w-xl mx-auto text-center space-y-3 mb-8">
+                    <h2 class="text-xl font-bold text-white">Decentralized Local Parts Exchange</h2>
+... (219 lines left)
